@@ -10,6 +10,7 @@ class Settings(BaseSettings):
     app_secret_key: str = "change-me-in-production"
     frontend_url: str = "http://localhost:3000"
     backend_url: str = "http://localhost:8000"
+    chroma_persist_dir: str = "./chroma_data"
 
     google_redirect_uri: str = "http://localhost:8000/api/auth/callback"
     google_scopes: list[str] = [

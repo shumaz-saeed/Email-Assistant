@@ -5,7 +5,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from backend.api.auth import router as auth_router
 from backend.core.config import get_settings
-from backend.core.database import init_db
+from backend.db.session import init_db
 
 settings = get_settings()
 
