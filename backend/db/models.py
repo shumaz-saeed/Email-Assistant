@@ -71,13 +71,18 @@ class Email(Base):
     user_id: Mapped[str] = mapped_column(
         String, ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True
     )
+    # Gmail identifiers — used to de-duplicate polling and thread replies
+    gmail_message_id: Mapped[str | None] = mapped_column(
+        String, unique=True, nullable=True, index=True
+    )
+    gmail_thread_id: Mapped[str | None] = mapped_column(String, nullable=True)
+
     sender: Mapped[str] = mapped_column(String, nullable=False)
     subject: Mapped[str] = mapped_column(String, nullable=False, default="")
     body: Mapped[str | None] = mapped_column(Text, nullable=True)
     summary: Mapped[str | None] = mapped_column(Text, nullable=True)
-    priority: Mapped[str | None] = mapped_column(
-        String, nullable=True
-    )  # e.g. "high" | "medium" | "low"
+    priority: Mapped[str | None] = mapped_column(String, nullable=True)
+    reply_draft: Mapped[str | None] = mapped_column(Text, nullable=True)
     received_at: Mapped[str | None] = mapped_column(DateTime, nullable=True, index=True)
     processed: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
 
