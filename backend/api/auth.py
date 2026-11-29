@@ -92,15 +92,15 @@ async def callback(
             email=email,
             name=name,
             picture=picture,
-            google_access_token=credentials.token,
-            google_refresh_token=credentials.refresh_token,
+            oauth_token=credentials.token,
+            refresh_token=credentials.refresh_token,
             token_expiry=credentials.expiry,
         )
         db.add(user)
     else:
-        user.google_access_token = credentials.token
+        user.oauth_token = credentials.token
         if credentials.refresh_token:
-            user.google_refresh_token = credentials.refresh_token
+            user.refresh_token = credentials.refresh_token
         user.token_expiry = credentials.expiry
         user.name = name
         user.picture = picture
